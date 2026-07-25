@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3efe6;
+  --surface: #faf8f2;
+  --surface-raised: #ffffff;
+  --foreground: #18160f;
+  --foreground-soft: #4a4636;
+  --muted: #8a8371;
+  --border: #ddd6c4;
+  --border-strong: #18160f;
+  --accent: #a8461f;
+  --accent-soft: #f1e0d2;
+  --accent-foreground: #faf8f2;
+  --focus-ring: #a8461f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-display: var(--font-jetbrains-mono);
+  --font-body: var(--font-source-serif);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hairline {
+  border-top: 1px solid var(--border-strong);
+}
+
+.paper-noise {
+  background-image: radial-gradient(
+    rgba(24, 22, 15, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
